@@ -40,6 +40,7 @@ Aplikace **neodesílá žádná data na internet**. Veškerá importovaná data 
 ## Funkce
 
 - **Import dat** – Import CSV souborů exportovaných z portálu EDC do lokální SQLite databáze. Aplikace automaticky opravuje formátovací odlišnosti v exportu EDC (mezery v názvech sloupců, desetinná čárka místo tečky).
+- **Stažení dat z EDC portálu** – Automatické přihlášení k portálu EDC, vyžádání a stažení exportu za zvolené období a jeho rovnou naimportování do databáze – bez nutnosti ručně exportovat a vybírat CSV soubor.
 - **Správa míst** – Přiřazení EAN čísel (odběrných i výrobních míst) k pojmenovaným lokalitám.
 - **Přehled dat** – Procházení importovaných dat s filtry a přehlednou tabulkou.
 - **Analýza spotřeby** – Přehledy spotřeby elektrické energie pro vybraná odběrná místa a časová období (den / týden / měsíc / rok):
@@ -56,13 +57,43 @@ Aplikace **neodesílá žádná data na internet**. Veškerá importovaná data 
 
 ---
 
-## Jak exportovat data z EDC a importovat je do aplikace
+## Jak dostat data z EDC do aplikace
 
-### 1. Přihlaste se na portál EDC
+Data lze do aplikace dostat dvěma způsoby: **automatickým stažením přímo z portálu EDC** (doporučeno – rychlejší a bez nutnosti ručně exportovat a stahovat CSV), nebo **ručním exportem a importem CSV souboru**.
+
+### A. Automatické stažení dat z portálu EDC
+
+#### 1. Nastavte přístup k portálu EDC
+
+1. V levém menu vyberte obrazovku **Nastavení** a sekci **EDC portál**.
+2. Vyplňte **Uživatelské jméno** a **Heslo**, kterými se přihlašujete na [portál EDC](https://portal.edc-cr.cz).
+3. Vyplňte **Skupinu sdílení** – přesný název skupiny sdílení (SSE), ze které se mají data stahovat.
+4. Zvolte režim **Rozsah dat pro import**:
+   - **Automaticky (od posledních dat)** – aplikace sama navrhne období od posledního importovaného data až po nejnovější dostupné.
+   - **Ruční výběr** – období si při každém stažení zvolíte sami na obrazovce Import.
+5. Klikněte na **Uložit**. Volitelně můžete použít tlačítko **Test připojení** k ověření zadaných přihlašovacích údajů.
+
+> **Bezpečnost:** Heslo se neukládá do databáze aplikace ani do logů, ale výhradně do zabezpečeného úložiště operačního systému (Keychain na macOS, Credential Manager na Windows).
+
+#### 2. Stáhněte a naimportujte data
+
+1. V levém menu vyberte obrazovku **Import**.
+2. V kartě **Stáhnout data z EDC portálu** zkontrolujte navržené období (v režimu *Ruční výběr* zadejte datum od/do sami) a případně zvolte **Typ dat** (Denní / Měsíční hodnoty).
+3. Klikněte na **Stáhnout a importovat**.
+4. Aplikace postupně: přihlásí se k portálu EDC, vyžádá export dat, počká na vygenerování reportu, stáhne soubor a naimportuje jej do lokální databáze – průběh každého kroku je zobrazen.
+5. Po dokončení se zobrazí potvrzovací zpráva se souhrnem importovaných záznamů, případně chybová zpráva s možností akce **Zkusit znovu**.
+
+> **Poznámka:** Portál EDC umožňuje jen jedno aktivní přihlášení najednou, aplikace se proto po dokončení stažení z portálu vždy automaticky odhlásí.
+
+> **Poznámka k časovému limitu:** Pokud vyprší čas při čekání na vygenerování reportu, tlačítko **Zkusit znovu** nevyžádá nový export, ale pokusí se stáhnout výsledek téhož již rozpracovaného reportu – report totiž na portálu dál generuje bez ohledu na aplikaci. Nový export lze vyžádat až po restartu aplikace.
+
+### B. Ruční export a import CSV souboru
+
+#### 1. Přihlaste se na portál EDC
 
 Přejděte na [portál EDC](https://www.edc-cr.cz) a přihlaste se ke svému účtu.
 
-### 2. Exportujte data sdílení elektřiny
+#### 2. Exportujte data sdílení elektřiny
 
 1. V menu portálu přejděte do sekce **SPRÁVA DAT** → **Zobrazení a export dat**.
 2. Zvolte Skupinu sdílení a požadované časové období (doporučujeme exportovat po měsících).
@@ -74,7 +105,7 @@ Přejděte na [portál EDC](https://www.edc-cr.cz) a přihlaste se ke svému ú�
 
 > **Důležité nastavení exportu:** Správné nastavení exportu je zobrazeno na snímku obrazovky v aplikaci na obrazovce *Import dat* (sekce „Jak připravit data o sdílení elektřiny pro import"). Dodržte toto nastavení, aby šla data správně importovat.
 
-### 3. Importujte data do aplikace
+#### 3. Importujte data do aplikace
 
 1. Otevřete aplikaci **Sdílení elektřiny**.
 2. V levém menu vyberte obrazovku **Import**.
@@ -86,7 +117,7 @@ Přejděte na [portál EDC](https://www.edc-cr.cz) a přihlaste se ke svému ú�
 
 > **Poznámka:** Pokud pro daný časový interval již data existují, budou aktualizována (ne zduplikována). Import lze opakovat i pro stejné období.
 
-### 4. Nastavte odběrná a výrobní místa
+### C. Nastavte odběrná a výrobní místa
 
 Aby aplikace mohla správně zobrazovat analýzy, je nutné přiřadit EAN čísla k pojmenovaným místům.
 
@@ -99,7 +130,7 @@ Aby aplikace mohla správně zobrazovat analýzy, je nutné přiřadit EAN čís
 
 > **Poznámka:** EAN čísla jsou součástí importovaných dat. Pokud jste již data importovali, najdete dostupná EAN čísla v přehledu dat.
 
-### 5. Prohlédněte si data
+### D. Prohlédněte si data
 
 Po úspěšném importu přejděte na obrazovky **Analýza spotřeby** nebo **Analýza výroby** a vyberte místo a časové období, které chcete zobrazit.
 
@@ -122,3 +153,28 @@ Není povoleno:
 V případě zájmu o komerční využití kontaktujte autora na [GitHub](https://github.com/mboron/sdileni-elektriny).
 
 Autor nenese žádnou odpovědnost za škody vzniklé používáním tohoto software.
+
+## Historie verzí
+
+### v1.1.0
+- Nové funkce:
+  - Možnost automaticky stahovat data z EDC portálu
+
+- Vylepšení:
+  - Optimalizace rychlosti vykreslování grafů
+  - Aktualizace použitých knihoven
+
+### v1.0.1
+
+- Vylepšení:
+  - Možnost vybrat více míst při analýze spotřeby
+
+- Opravy:
+  - Oprava výpočtu sdílené elektřiny
+  - Oprava popisků grafů
+  - Oprava záhlaví tabulky na obrazovce Data
+  - Oprava překladů obrazovky Data
+  - Oprava obrázku na obrazovce Import
+
+### v1.0.0
+- Prvotní verze s podporou Windows 64 a MacOS.
