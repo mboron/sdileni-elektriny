@@ -33,7 +33,11 @@ Aplikaci si můžete stáhnout v sekci [Releases](https://github.com/mboron/sdil
 
 ## Soukromí a bezpečnost dat
 
-Aplikace **neodesílá žádná data na internet**. Veškerá importovaná data i informace o místech jsou ukládána výhradně lokálně do SQLite databáze v zařízení uživatele. Aplikace nevyžaduje přístup k internetu a neprovádí žádnou síťovou komunikaci.
+Aplikace **neodesílá žádná data na internet**. Veškerá importovaná data i informace o odběrných místech jsou ukládány výhradně lokálně do databáze SQLite v zařízení uživatele. 
+
+Aplikace používá připojení k internetu pouze v těchto případech:
+- stahování dat z portálu EDC,
+- ověřování dostupnosti nové verze aplikace na GitHubu.
 
 ---
 
@@ -144,17 +148,25 @@ Pokud Vám tato aplikace přijde užitečná a chtěli byste podpořit její vý
 
 ## Licence
 
-Software je poskytován zdarma výhradně pro osobní, nekomerční použití fyzickými osobami.
+Software je poskytován zdarma pro osobní i komerční použití.
 
-Není povoleno:
-- používat software ke komerčním účelům ani v rámci podnikatelské činnosti
-- software dále prodávat, pronajímat nebo sublicencovat
+Není dovoleno:
+• software dále prodávat, pronajímat ani sublicencovat,
+• využívat logo, název aplikace ani jméno autora k propagaci vlastních služeb nebo produktů.
 
-V případě zájmu o komerční využití kontaktujte autora na [GitHub](https://github.com/mboron/sdileni-elektriny).
+Autor nenese žádnou odpovědnost za škody vzniklé používáním tohoto softwaru.
 
-Autor nenese žádnou odpovědnost za škody vzniklé používáním tohoto software.
+Webové stránky aplikace najdete na https://www.boronit.cz/sdileni-elektriny/
 
 ## Historie verzí
+
+### v1.2.0
+- Nové funkce:
+    - Automatické upozorňování na nové verze programu
+    - Licence uvolněna i pro komernční použití
+
+- Změny:
+  - Uvolnění licence i pro komerční použití
 
 ### v1.1.0
 - Nové funkce:
