@@ -163,9 +163,6 @@ Webové stránky aplikace najdete na https://www.boronit.cz/sdileni-elektriny/
 ### v1.2.0
 - Nové funkce:
     - Automatické upozorňování na nové verze programu
- 
-- Změny:
-    - Licence uvolněna i pro komernční použití
 
 - Změny:
   - Uvolnění licence i pro komerční použití
